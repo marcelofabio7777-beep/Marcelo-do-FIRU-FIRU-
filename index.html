@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcelo do Firu Firu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Menu lateral -->
+    <div class="menu-lateral" id="abrirMenu">
+        <div class="traco"></div>
+        <div class="traco"></div>
+        <div class="traco"></div>
+    </div>
+
+    <div class="menu-aberto" id="menuLateral">
+        <button class="fechar-menu" id="fecharMenu">×</button>
+        <div class="conteudo-menu"></div>
+        <p class="versao">marcelo do firu firu 1.0.0</p>
+    </div>
+
+    <!-- Fundo principal -->
+    <div class="fundo-animado"></div>
+    <div class="particulas"></div>
+
+    <!-- Conteúdo principal -->
+    <div class="container">
+        <h1 class="titulo-principal">MARCELO DO FIRU FIRU</h1>
+        <p class="subtitulo">PAINÉIS GRÁTIS 1.0</p>
+
+        <div class="botoes">
+            <button class="botao btn-android">PAINEL ANDROID</button>
+            <button class="botao btn-ios">PAINEL IOS</button>
+            <button class="botao btn-instagram" id="botaoInstagram">INSTAGRAM</button>
+            <a href="https://whatsapp.com/channel/0029VbBP8ve1iUxYU0h2PC3l" target="_blank" class="botao btn-key">RECEBER KEY</a>
+        </div>
+
+        <div class="aviso-revendedor">
+            <p>Para quem quiser ganhar dinheiro junto comigo sendo revendedor meu<br>
+            clica aqui no Instagram<br>
+            <span class="destaque-vagas">restam apenas 3 vagas</span></p>
+        </div>
+    </div>
+
+    <!-- Tela que abre ao clicar no Instagram -->
+    <div class="tela-instagram" id="telaInstagram">
+        <div class="brilho-fundo"></div>
+        <button class="fechar-tela" id="fecharTela">×</button>
+
+        <h2 class="titulo-segundo">INSTRUÇÕES</h2>
+
+        <button class="botao-segundo btn-copiar" id="botaoCopiar">📋 COPIAR TEXTO</button>
+
+        <p class="aviso aviso-1">⚠️ Antes de ir para o Instagram abaixo, <strong>CLIQUE NO BOTÃO ACIMA</strong> para copiar o texto!</p>
+
+        <button class="botao-segundo btn-ir-instagram" id="botaoIrInstagram">📱 IR PARA O INSTAGRAM</button>
+
+        <p class="aviso aviso-2">⚠️ Ao abrir a conversa, <strong>COLE E ENVIE O TEXTO</strong> que você copiou. <br> Se não enviar, <span class="vermelho">NÃO IRÁ FUNCIONAR!</span></p>
+
+        <textarea id="textoParaCopiar" style="position:absolute;left:-9999px;top:-9999px;">OII MARCELO DO FIRU FIRU TUDO BEM ? SOU INCRITO NO SEU CANAL ❤️ E QUERIA RECEBER MINHA KEY DO PAINEL.</textarea>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

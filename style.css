@@ -1,0 +1,298 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: #000000;
+}
+
+/* ✅ MENU LATERAL ✅ */
+.menu-lateral {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 9999;
+}
+.traco {
+    width: 30px;
+    height: 4px;
+    background-color: #e0b3ff;
+    border-radius: 2px;
+    box-shadow: 0 0 4px #b366ff;
+    transition: all 0.3s ease;
+}
+.menu-lateral:hover .traco {
+    box-shadow: 0 0 8px #cc99ff, 0 0 12px #9933ff;
+}
+
+.menu-aberto {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100vh;
+    background-color: rgba(10, 0, 30, 0.95);
+    border-right: 2px solid #9933ff;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+    z-index: 10000;
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+.menu-aberto.aberto { transform: translateX(0); }
+
+.fechar-menu {
+    align-self: flex-end;
+    background: transparent;
+    border: none;
+    color: #e0b3ff;
+    font-size: 32px;
+    cursor: pointer;
+    text-shadow: 0 0 4px #b366ff;
+}
+.versao {
+    color: #cc99ff;
+    font-size: 11px;
+    text-align: right;
+    text-shadow: 0 0 2px #9933ff;
+    margin-top: 20px;
+}
+
+/* ✅ FUNDO PRINCIPAL ✅ */
+.fundo-animado {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #000 0%, #1a0040 25%, #2b0066 50%, #1a0040 75%, #000 100%);
+    background-size: 400% 400%;
+    animation: moverFundo 12s linear infinite;
+    opacity: 0.9;
+    z-index: -2;
+    position: fixed;
+}
+@keyframes moverFundo {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+.particulas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(138,43,226,0.08) 0%, transparent 70%);
+    animation: brilhoFundo 8s ease-in-out infinite alternate;
+    z-index: -1;
+    position: fixed;
+}
+@keyframes brilhoFundo {from {opacity:0.5;} to {opacity:0.9;}}
+
+/* ✅ CONTEÚDO PRINCIPAL ✅ */
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 480px;
+    z-index: 2;
+    margin: 0 auto;
+    padding-top: 20px;
+    padding-bottom: 60px;
+}
+.titulo-principal {
+    color: #f0e6ff;
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    text-shadow: 0 0 4px #e0b3ff, 0 0 8px #b366ff, 0 0 12px #9933ff;
+    animation: pulsarTexto 3s ease-in-out infinite alternate;
+}
+@keyframes pulsarTexto {
+    from {text-shadow: 0 0 4px #e0b3ff, 0 0 8px #b366ff;}
+    to {text-shadow: 0 0 6px #f0e6ff, 0 0 12px #cc99ff, 0 0 16px #9933ff;}
+}
+.subtitulo {
+    color: #d9b3ff;
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 55px;
+    letter-spacing: 1.2px;
+    text-shadow: 0 0 3px #d9b3ff;
+    text-transform: uppercase;
+}
+
+/* ✅ BOTÕES ✅ */
+.botoes {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+.botao {
+    padding: 15px 32px;
+    border: 2px solid transparent;
+    border-radius: 35px;
+    background-color: rgba(0,0,0,0.4);
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    backdrop-filter: blur(4px);
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-android {color:#b366ff;border-color:#b366ff;box-shadow:0 0 6px #b366ff;text-shadow:0 0 2px #b366ff;}
+.btn-android:hover {background-color:#b366ff;color:#000;box-shadow:0 0 12px #b366ff, 0 0 20px #9933ff;transform:scale(1.05);}
+
+.btn-ios {color:#cc99ff;border-color:#cc99ff;box-shadow:0 0 6px #cc99ff;text-shadow:0 0 2px #cc99ff;}
+.btn-ios:hover {background-color:#cc99ff;color:#000;box-shadow:0 0 12px #cc99ff, 0 0 20px #b366ff;transform:scale(1.05);}
+
+.btn-instagram {color:#e0b3ff;border-color:#e0b3ff;box-shadow:0 0 6px #e0b3ff;text-shadow:0 0 2px #e0b3ff;}
+.btn-instagram:hover {background-color:#e0b3ff;color:#000;box-shadow:0 0 12px #e0b3ff, 0 0 20px #cc99ff;transform:scale(1.05);}
+
+.btn-key {color:#f2e6ff;border-color:#f2e6ff;box-shadow:0 0 6px #f2e6ff;text-shadow:0 0 2px #f2e6ff;}
+.btn-key:hover {background-color:#f2e6ff;color:#000;box-shadow:0 0 12px #f2e6ff, 0 0 20px #e0b3ff;transform:scale(1.05);}
+
+.aviso-revendedor {
+    background-color: rgba(43, 0, 89, 0.25);
+    padding: 20px 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(204,153,255,0.3);
+    box-shadow: 0 0 8px rgba(153,51,255,0.15);
+}
+.aviso-revendedor p {
+    color: #f0e6ff;
+    font-size: 16px;
+    line-height: 1.7;
+    text-shadow: 0 0 2px #f0e6ff;
+}
+.destaque-vagas {
+    display: inline-block;
+    margin-top: 8px;
+    font-weight: 800;
+    font-size: 18px;
+    color: #ffccff;
+    text-shadow: 0 0 4px #ff99ff, 0 0 8px #ff66ff;
+    animation: piscarVagas 2s ease-in-out infinite alternate;
+}
+@keyframes piscarVagas {from {opacity:0.8;} to {opacity:1;}}
+
+/* ✅ TELA DO INSTAGRAM ✅ */
+.tela-instagram {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1a1a1a 0%, #000000 70%);
+    z-index: 10001;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.brilho-fundo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(138,43,226,0.05) 0%, transparent 50%, rgba(75,0,130,0.05) 100%);
+    animation: brilhoSuave 6s ease-in-out infinite alternate;
+    z-index: -1;
+}
+@keyframes brilhoSuave {from {opacity:0.4;} to {opacity:0.8;}}
+
+.titulo-segundo {
+    color: #e0b3ff;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+    text-shadow: 0 0 6px #9933ff, 0 0 12px #b366ff;
+}
+.botao-segundo {
+    width: 100%;
+    max-width: 320px;
+    padding: 18px 25px;
+    border: none;
+    border-radius: 40px;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    margin-bottom: 25px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+.btn-copiar {
+    background: linear-gradient(45deg, #4b0082, #9933ff);
+    color: #ffffff;
+    box-shadow: 0 0 12px #9933ff, inset 0 0 6px rgba(255,255,255,0.2);
+}
+.btn-copiar:hover {transform: scale(1.06);box-shadow: 0 0 20px #9933ff, 0 0 30px #4b0082;}
+.btn-copiar.copiado {background: linear-gradient(45deg, #008000, #32cd32);box-shadow: 0 0 12px #32cd32;}
+
+.btn-ir-instagram {
+    background: linear-gradient(45deg, #833ab4, #c13584, #e1306c, #fd1d1d);
+    color: #ffffff;
+    box-shadow: 0 0 12px #833ab4, inset 0 0 6px rgba(255,255,255,0.2);
+}
+.btn-ir-instagram:hover {transform: scale(1.06);box-shadow: 0 0 20px #e1306c, 0 0 30px #833ab4;}
+
+.aviso {
+    color: #f0e6ff;
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 14px 18px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+    background-color: rgba(255,255,255,0.05);
+    border: 1px solid rgba(224, 179, 255, 0.2);
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+    max-width: 340px;
+    text-align: center;
+}
+.aviso strong {color: #ffcc00;text-shadow: 0 0 3px #ffcc00;}
+.vermelho {color: #ff4444;font-weight: bold;text-shadow: 0 0 3px #ff4444;}
+
+.fechar-tela {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #e0b3ff;
+    font-size: 30px;
+    cursor: pointer;
+    text-shadow: 0 0 4px #b366ff;
+}
+
+@media (max-width:400px){
+    .titulo-principal {font-size:30px;}
+    .subtitulo {font-size:19px;}
+    .botoes {flex-direction:column;gap:14px;}
+    .botao {width:100%;}
+    .menu-lateral {top:15px;left:15px;}
+    .menu-aberto {width:65%;}
+}
