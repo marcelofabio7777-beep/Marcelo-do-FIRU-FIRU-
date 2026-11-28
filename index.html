@@ -3,65 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marcelo do Firu Firu</title>
+    <title>Meus Links - MARCELO DO FIRU FIRU</title>
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link para o CSS Externo -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Menu lateral -->
-    <div class="menu-lateral" id="abrirMenu">
-        <div class="traco"></div>
-        <div class="traco"></div>
-        <div class="traco"></div>
-    </div>
+    <!-- Fundo animado com partículas neon -->
+    <div class="bg-animation"></div>
 
-    <div class="menu-aberto" id="menuLateral">
-        <button class="fechar-menu" id="fecharMenu">×</button>
-        <div class="conteudo-menu"></div>
-        <p class="versao">marcelo do firu firu 1.0.0</p>
-    </div>
-
-    <!-- Fundo principal -->
-    <div class="fundo-animado"></div>
-    <div class="particulas"></div>
-
-    <!-- Conteúdo principal -->
-    <div class="container">
-        <h1 class="titulo-principal">MARCELO DO FIRU FIRU</h1>
-        <p class="subtitulo">PAINÉIS GRÁTIS 1.0</p>
-
-        <div class="botoes">
-            <button class="botao btn-android">PAINEL ANDROID</button>
-            <button class="botao btn-ios">PAINEL IOS</button>
-            <button class="botao btn-instagram" id="botaoInstagram">INSTAGRAM</button>
-            <a href="https://whatsapp.com/channel/0029VbBP8ve1iUxYU0h2PC3l" target="_blank" class="botao btn-key">RECEBER KEY</a>
-        </div>
-
-        <div class="aviso-revendedor">
-            <p>Para quem quiser ganhar dinheiro junto comigo sendo revendedor meu<br>
-            clica aqui no Instagram<br>
-            <span class="destaque-vagas">restam apenas 3 vagas</span></p>
+    <!-- Notificação Flutuante Pequena no Canto Esquerdo -->
+    <div id="notification-toast" class="notification-toast">
+        <div class="notification-icon"><i class="fa-solid fa-bell"></i></div>
+        <div class="notification-text">
+            <span id="notif-desc">Carregando avisos...</span>
         </div>
     </div>
 
-    <!-- Tela que abre ao clicar no Instagram -->
-    <div class="tela-instagram" id="telaInstagram">
-        <div class="brilho-fundo"></div>
-        <button class="fechar-tela" id="fecharTela">×</button>
+    <div class="linktree-container">
+        
+        <!-- Cabeçalho / Perfil -->
+        <div class="profile-header">
+            <!-- Nome colocado em cima da foto -->
+            <h1 class="profile-name">MARCELO DO FIRU FIRU</h1>
+            
+            <!-- Retângulo 900x500 limpo com a imagem no HTML -->
+            <div class="video-banner-clean">
+                <img src="https://i.postimg.cc/jj9f2Y68/IMG-3199.jpg" alt="Banner do Perfil" class="video-banner-img">
+            </div>
 
-        <h2 class="titulo-segundo">INSTRUÇÕES</h2>
+            <p class="profile-bio">⚡ Baixe seus Painéis e Acompanhe o Conteúdo ⚡</p>
+        </div>
 
-        <button class="botao-segundo btn-copiar" id="botaoCopiar">📋 COPIAR TEXTO</button>
+        <!-- Container de Botões -->
+        <div class="links-wrapper">
+            
+            <!-- Botão 1: YouTube -->
+            <a href="https://youtube.com/@marcelodofirufiru?si=_JNciAQslbNjZz_i" target="_blank" class="link-card youtube-btn">
+                <div class="link-icon"><i class="fa-brands fa-youtube"></i></div>
+                <div class="link-text">
+                    <span class="link-title">Escrever-se no canal</span>
+                    <span class="link-desc">Vídeos novos, tutoriais e gameplay</span>
+                </div>
+                <div class="link-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
 
-        <p class="aviso aviso-1">⚠️ Antes de ir para o Instagram abaixo, <strong>CLIQUE NO BOTÃO ACIMA</strong> para copiar o texto!</p>
+            <!-- Botão 2: WhatsApp -->
+            <a href="https://whatsapp.com/channel/0029VbBP8ve1iUxYU0h2PC3l" target="_blank" class="link-card whatsapp-btn">
+                <div class="link-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                <div class="link-text">
+                    <span class="link-title">Siga o canal do zap</span>
+                    <span class="link-desc">Tire suas dúvidas diretamente comigo</span>
+                </div>
+                <div class="link-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
 
-        <button class="botao-segundo btn-ir-instagram" id="botaoIrInstagram">📱 IR PARA O INSTAGRAM</button>
+            <!-- Botão 3: Painel Android Grátis (Novo Link Atualizado) -->
+            <a href="https://www.mediafire.com/file/n2ei5ztn5853oo5/FREEFIRE_11.0.apk/file?action=check" target="_blank" class="link-card android-btn">
+                <div class="link-icon"><i class="fa-brands fa-android"></i></div>
+                <div class="link-text">
+                    <span class="link-title">🤖 Painel android grátis</span>
+                    <span class="link-desc">Download direto e atualizado</span>
+                </div>
+                <div class="link-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
 
-        <p class="aviso aviso-2">⚠️ Ao abrir a conversa, <strong>COLE E ENVIE O TEXTO</strong> que você copiou. <br> Se não enviar, <span class="vermelho">NÃO IRÁ FUNCIONAR!</span></p>
+            <!-- Botão 4: PROXY ANDROID (Nova Caixa Adicionada) -->
+            <a href="https://www.mediafire.com/file/buaia9dnbtzmh4l/PROXY_ANDROID.apk/file" target="_blank" class="link-card proxy-btn">
+                <div class="link-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="link-text">
+                    <span class="link-title">PROXY ANDROID</span>
+                    <span class="link-desc">Conexão otimizada e segura</span>
+                </div>
+                <div class="link-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
 
-        <textarea id="textoParaCopiar" style="position:absolute;left:-9999px;top:-9999px;">OII MARCELO DO FIRU FIRU TUDO BEM ? SOU INCRITO NO SEU CANAL ❤️ E QUERIA RECEBER MINHA KEY DO PAINEL.</textarea>
+            <!-- Botão 5: Painel iPhone Grátis -->
+            <a href="https://empirexits.online/download/freefire/modmenu/ios/" target="_blank" class="link-card iphone-btn">
+                <div class="link-icon"><i class="fa-brands fa-apple"></i></div>
+                <div class="link-text">
+                    <span class="link-title">🍎 iphone iOS grátis</span>
+                    <span class="link-desc">Versão iOS otimizada</span>
+                </div>
+                <div class="link-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+        </div>
+
+        <!-- Rodapé -->
+        <footer class="footer-credit">
+            <p>Feito com energia Neon &bull; &copy; 2026 MARCELO DO FIRU FIRU</p>
+        </footer>
+
     </div>
 
+    <!-- Link para o JavaScript Externo -->
     <script src="script.js"></script>
 </body>
 </html>
