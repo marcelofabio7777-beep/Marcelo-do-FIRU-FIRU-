@@ -1,37 +1,40 @@
-// Menu lateral
-const abrirMenu = document.getElementById('abrirMenu');
-const fecharMenu = document.getElementById('fecharMenu');
-const menuLateral = document.getElementById('menuLateral');
+document.addEventListener("DOMContentLoaded", function() {
+    // Sistema de Notificações Inteligentes, Pequenas e Aleatórias
+    const notifications = [
+        "🔥 300 pessoas visitaram o site nos últimos 10 minutos!",
+        "⚡ 100 pessoas acessaram o site nos últimos 5 minutos.",
+        "📥 20 pessoas baixaram o painel grátis agora pouco!",
+        "👥 45 pessoas estão navegando no site neste momento.",
+        "🍎 15 pessoas resgataram o link do iPhone recentemente.",
+        "🚀 50 novos membros entraram no canal do WhatsApp!",
+        "🤖 35 pessoas baixaram o painel Android hoje."
+    ];
 
-abrirMenu.addEventListener('click', () => menuLateral.classList.add('aberto'));
-fecharMenu.addEventListener('click', () => menuLateral.classList.remove('aberto'));
+    const toast = document.getElementById("notification-toast");
+    const notifDesc = document.getElementById("notif-desc");
+    let lastIndex = -1;
 
-// Abrir e fechar tela do Instagram
-const botaoInstagram = document.getElementById('botaoInstagram');
-const telaInstagram = document.getElementById('telaInstagram');
-const fecharTela = document.getElementById('fecharTela');
+    function showRandomNotification() {
+        let randomIndex;
+        do {
+            randomIndex = Math.floor(Math.random() * notifications.length);
+        } while (randomIndex === lastIndex);
+        
+        lastIndex = randomIndex;
+        notifDesc.textContent = notifications[randomIndex];
 
-botaoInstagram.addEventListener('click', () => telaInstagram.style.display = 'flex');
-fecharTela.addEventListener('click', () => telaInstagram.style.display = 'none');
+        // Mostrar notificação
+        toast.classList.add("show");
 
-// Copiar texto
-const botaoCopiar = document.getElementById('botaoCopiar');
-const textoParaCopiar = document.getElementById('textoParaCopiar');
+        // Ocultar após 4 segundos
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 4000);
+    }
 
-botaoCopiar.addEventListener('click', () => {
-    textoParaCopiar.select();
-    document.execCommand('copy');
-    botaoCopiar.textContent = '✅ TEXTO COPIADO!';
-    botaoCopiar.classList.add('copiado');
-
+    // Disparar a primeira notificação logo após 3 segundos, e depois a cada 3 minutos (180000 ms)
     setTimeout(() => {
-        botaoCopiar.textContent = '📋 COPIAR TEXTO';
-        botaoCopiar.classList.remove('copiado');
-    }, 2500);
-});
-
-// Ir para conversa do Instagram
-const botaoIrInstagram = document.getElementById('botaoIrInstagram');
-botaoIrInstagram.addEventListener('click', () => {
-    window.open('https://ig.me/m/marcelo_ff_1k', '_blank');
+        showRandomNotification();
+        setInterval(showRandomNotification, 180000);
+    }, 3000);
 });
